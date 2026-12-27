@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PRo" />
+  <link rel="icon" type="image/png" href="logo-pro-verde.png" id="app-favicon" />
+  <link rel="apple-touch-icon" href="logo-pro-verde.png" id="app-touch-icon" />
   <title>PRo - Tracker de Gimnasio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -739,6 +741,11 @@
 
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', t.main);
+
+      const fav = document.getElementById('app-favicon');
+      const touch = document.getElementById('app-touch-icon');
+      if (fav) fav.setAttribute('href', t.logo);
+      if (touch) touch.setAttribute('href', t.logo);
 
       document.querySelectorAll('[data-pro-logo]').forEach(img => {
         img.classList.remove('hidden');
@@ -1575,13 +1582,18 @@
     // =========================================================================
     let deferredPrompt = null;
     (function setupPWAManifest() {
+      const baseUrl = window.location.href.split('#')[0].split('?')[0].replace(/\/[^/]*$/, '/');
       const manifest = {
         name: 'PRo - Tracker de Gimnasio',
         short_name: 'PRo',
-        start_url: '.',
+        start_url: baseUrl,
         display: 'standalone',
         background_color: '#09090b',
-        theme_color: '#84cc16'
+        theme_color: '#84cc16',
+        icons: [
+          { src: baseUrl + 'logo-pro-verde.png', sizes: '192x192', type: 'image/png' },
+          { src: baseUrl + 'logo-pro-verde.png', sizes: '512x512', type: 'image/png' }
+        ]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
       const link = document.createElement('link');
